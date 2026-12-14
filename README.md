@@ -1,8 +1,8 @@
 # Projecten · Victor Van Sande
 
 Eén pagina die alle sites en apps van Victor Van Sande bundelt, elk met een
-korte uitleg, een voorbeeldbeeld, een link naar de site en een link naar de
-broncode. Live op `https://victorvansande.github.io/hub/` (GitHub Pages,
+korte uitleg, een voorbeeldbeeld en een link naar de site. Geen links naar de
+broncode (Victors vraag, dec 2026). Live op `https://victorvansande.github.io/hub/` (GitHub Pages,
 branch `main`, map `/ (root)`).
 
 Geen framework en geen build: `index.html` (inhoud, Nederlands inline en Engels
@@ -19,15 +19,29 @@ in `data-en`), `style.css` en `main.js` (taal, licht en donker, filters).
 | 05 | Aligno (gsm) | victorvansande.github.io/aligno | aligno |
 | 06 | De Macht van Misleiding | `thesis/` op deze site | Thesis |
 | 07 | Bonsai-almanak (gsm) | victorvansande.github.io/bonsai | bonsai |
-| 08 | Slaap van Victor (gsm) | victorvansande.github.io/sleeper | sleeper |
+| 08 | Slaap van Victor (gsm, demo) | `sleeper/` op deze site | sleeper |
 | 09 | GekkooPedia | gekkoo.victorvansande.workers.dev | gekkoopedia |
-| 10 | Gekkoo for Color | victorvansande.github.io/splash | splash |
-| 11 | Herentalse Bierfeesten | bierfeesten.victorvansande.workers.dev | bierfeesten |
+| 10 | KSA Herentals | www.ksaherentals.be | (geen repo) |
+| 11 | Gekkoo for Color | victorvansande.github.io/splash | splash |
+| 12 | Herentalse Bierfeesten | bierfeesten.victorvansande.workers.dev | bierfeesten |
 
 `thesis/index.html` is een kopie van `visualisatie/macht-van-misleiding.html` uit
 de repo Thesis, die zelf geen GitHub Pages heeft. Enkel de kop is toegevoegd
 (tekenset, viewport, noindex). Wie de visualisatie in Thesis aanpast, kopieert
 ze hier opnieuw.
+
+`sleeper/index.html` is een demo van Slaap van Victor (Victors vraag, dec 2026):
+dezelfde pagina als de echte, met 30 nachten verzonnen gegevens (14 november tot
+13 december 2026, gemaakt met een eenvoudig model, geen echte metingen). De echte
+pagina staat versleuteld in de repo sleeper en blijft daar; de hub verwijst er
+niet naar. Verschillen met de echte: eigen sleutels in `localStorage`
+(`demo-slaap-...`), geen link "Wachtwoord vergeten", Figtree zelf gehost in
+`sleeper/fonts/`, een label "demo" naast de naam en een zin in de voettekst die
+zegt dat de gegevens verzonnen zijn. Echte gegevens horen nooit in deze repo.
+
+Screenshots tonen altijd een rustige toestand: na het laden van animaties, met
+algemene inhoud. Kwick staat op Antwerpen (niet de eigen woonplaats) zonder
+weerwaarschuwing, de Bierfeesten in hun demo (`?demo`) na een halve minuut.
 
 Bewust niet opgenomen (Victors keuze, dec 2026): het streepkarton van KSA
 (streep), Operatie Erfpacht en de Gekkoo-steunpuzzel (puzzel). Ook niet: de kopieën van GekkooPedia (website,
@@ -55,9 +69,10 @@ gebruiken. De QR-codes zijn gemaakt met het npm-pakket `qrcode` en nagelezen met
 
 ## Een project toevoegen
 
-1. Screenshot op 1440 × 900 (16:10), bovenaan de pagina. Twee webp-versies in
+1. Screenshot op 1440 × 900 of 1280 × 800 (16:10), bovenaan de pagina, pas als
+   alle animaties stilstaan. Twee webp-versies in
    `assets/shots/`: `<naam>-1200.webp` en `<naam>-600.webp`, kwaliteit 80.
-2. Een `<article class="kaart">` in `index.html`, met `data-cat` (app, gsm, gekkoo,
+2. Een `<article class="kaart">` in `index.html`, met `data-cat` (app, gsm, jeugdwerk,
    evenement, werk), een accent `--a` (donker) en `--a-l` (licht, donker genoeg
    voor 4,5:1 op `#f6f1ea`), en de Engelse tekst in `data-en` en `data-en-alt`.
 3. Het nummer van de volgende kaarten, de tellers bij de filters en het getal bij

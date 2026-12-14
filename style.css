@@ -156,8 +156,9 @@ main { padding: 0 var(--gutter); max-width: calc(var(--max) + 2 * var(--gutter))
   background: var(--verloop); -webkit-background-clip: text; background-clip: text;
   color: transparent; vertical-align: baseline;
 }
+/* De inleiding staat links onder de titel: rechts uitgelijnd liet ze links een groot leeg vlak (Victors opmerking). */
 .lead {
-  grid-column: 7 / -1; margin: clamp(28px, 3vw, 40px) 0 0; max-width: 52ch;
+  grid-column: 1 / span 7; margin: clamp(24px, 2.6vw, 36px) 0 0; max-width: 60ch;
   font-size: clamp(17px, 1.35vw, 19px); color: var(--soft);
 }
 
@@ -270,14 +271,6 @@ main { padding: 0 var(--gutter); max-width: calc(var(--max) + 2 * var(--gutter))
   display: inline-block; margin-left: 6px; color: var(--acc);
   transition: transform .35s var(--ease);
 }
-.k-code {
-  position: relative; z-index: 2; flex: none;
-  color: var(--dim); text-decoration: none;
-  padding: 10px 0; /* raakvlak */
-  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 8px) / 0 1px no-repeat;
-  transition: color .2s ease, background-size .3s var(--ease);
-}
-.k-code:hover { color: var(--ink); background-size: 100% 1px; }
 
 /* Hover: enkel met een muis; zonder muis staat alles gewoon in rust. */
 @media (hover: hover) and (pointer: fine) {
@@ -286,7 +279,6 @@ main { padding: 0 var(--gutter); max-width: calc(var(--max) + 2 * var(--gutter))
   .kaart:hover .k-beeld::after { opacity: 1; }
   .kaart:hover .k-adres { color: var(--acc); }
   .kaart:hover .k-pijl { transform: translate(2px, -2px); }
-  .kaart:hover .k-code:not(:hover) { color: var(--soft); }
 }
 /* Zonder muis krijgen de beelden hun volle kleur: daar is geen hover die het onthult. */
 @media not ((hover: hover) and (pointer: fine)) {
@@ -484,7 +476,7 @@ main { padding: 0 var(--gutter); max-width: calc(var(--max) + 2 * var(--gutter))
 
 /* ---------- Kleinere schermen ---------- */
 @media (max-width: 1100px) {
-  .lead { grid-column: 4 / -1; }
+  .lead { grid-column: 1 / span 9; }
   .kaart.breed .k-beeld { grid-column: 1 / span 6; }
   .kaart.breed .k-tekst { grid-column: 7 / -1; }
 }
