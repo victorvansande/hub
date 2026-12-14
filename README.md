@@ -16,27 +16,48 @@ in `data-en`), `style.css` en `main.js` (taal, licht en donker, filters).
 | 02 | Orbit | victorvansande.github.io/orbit | orbit |
 | 03 | Kwick Weather | victorvansande.github.io/kwick | kwick |
 | 04 | My True Colors | victorvansande.github.io/color | color |
-| 05 | Aligno | victorvansande.github.io/aligno | aligno |
+| 05 | Aligno (gsm) | victorvansande.github.io/aligno | aligno |
 | 06 | De Macht van Misleiding | `thesis/` op deze site | Thesis |
-| 07 | GekkooPedia | gekkoo.victorvansande.workers.dev | gekkoopedia |
-| 08 | De Gekkoo-steunpuzzel | puzzel.victorvansande.workers.dev | puzzel |
-| 09 | Gekkoo for Color | victorvansande.github.io/splash | splash |
-| 10 | Herentalse Bierfeesten | bierfeesten.victorvansande.workers.dev | bierfeesten |
+| 07 | Bonsai-almanak (gsm) | victorvansande.github.io/bonsai | bonsai |
+| 08 | Slaap van Victor (gsm) | victorvansande.github.io/sleeper | sleeper |
+| 09 | GekkooPedia | gekkoo.victorvansande.workers.dev | gekkoopedia |
+| 10 | De Gekkoo-steunpuzzel (gsm) | puzzel.victorvansande.workers.dev | puzzel |
+| 11 | Gekkoo for Color | victorvansande.github.io/splash | splash |
+| 12 | Herentalse Bierfeesten | bierfeesten.victorvansande.workers.dev | bierfeesten |
 
 `thesis/index.html` is een kopie van `visualisatie/macht-van-misleiding.html` uit
 de repo Thesis, die zelf geen GitHub Pages heeft. Enkel de kop is toegevoegd
 (tekenset, viewport, noindex). Wie de visualisatie in Thesis aanpast, kopieert
 ze hier opnieuw.
 
-Bewust niet opgenomen (persoonlijk of intern): slaap (sleeper), het streepkarton
-van KSA (streep), Operatie Erfpacht, de Bonsai-almanak, en de kopieën van
-GekkooPedia (website, gekkooessen). Lege repo's: essen, gekkoo-website.
+Bewust niet opgenomen (Victors keuze, dec 2026): het streepkarton van KSA
+(streep) en Operatie Erfpacht. Ook niet: de kopieën van GekkooPedia (website,
+gekkooessen) en de lege repo's essen en gekkoo-website.
+
+## Apps voor de gsm
+
+Projecten die voor een gsm gemaakt zijn (Victors vraag, dec 2026) staan in de
+kaart in een gsm-kader (`.k-gsm` met `.gsm`), met een screenshot op 390 × 797
+(het scherm van een gsm onder de statusbalk). Hun kaart draagt `data-gsm` (het
+adres) en `data-qr` (de naam van `assets/qr-<naam>.svg`). Op een computer (muis
+en minstens 761 px breed) opent een klik het venster `.gsm-venster`: de app live
+in een iframe van 390 px breed in een gsm op ware grootte, die enkel krimpt als
+het venster te laag is, met ernaast een QR-code en een link naar een nieuw
+tabblad. Op een gsm of tablet opent de link gewoon de site. De statusbalk neemt
+de kleur van de bovenkant van de app over: `--sb` (en `--sb-d`, `--sbt-d` voor
+een app die in donker anders oogt, zoals Bonsai) in de `style` van de `.gsm` in
+de kaart.
+
+Het kader is css, met alle maten in `cqw` van het toestel (412 × 868). De
+behuizing staat op `.gsm::before`, omdat een element zijn eigen `cqw` niet kan
+gebruiken. De QR-codes zijn gemaakt met het npm-pakket `qrcode` en nagelezen met
+`jsqr`.
 
 ## Een project toevoegen
 
 1. Screenshot op 1440 × 900 (16:10), bovenaan de pagina. Twee webp-versies in
    `assets/shots/`: `<naam>-1200.webp` en `<naam>-600.webp`, kwaliteit 80.
-2. Een `<article class="kaart">` in `index.html`, met `data-cat` (app, gekkoo,
+2. Een `<article class="kaart">` in `index.html`, met `data-cat` (app, gsm, gekkoo,
    evenement, werk), een accent `--a` (donker) en `--a-l` (licht, donker genoeg
    voor 4,5:1 op `#f6f1ea`), en de Engelse tekst in `data-en` en `data-en-alt`.
 3. Het nummer van de volgende kaarten, de tellers bij de filters en het getal bij

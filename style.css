@@ -297,6 +297,173 @@ main { padding: 0 var(--gutter); max-width: calc(var(--max) + 2 * var(--gutter))
 .kaart.in { animation: kaart-in .5s var(--ease) both; animation-delay: calc(var(--i, 0) * 45ms); }
 @keyframes kaart-in { from { opacity: 0; translate: 0 14px; } }
 
+
+/* ---------- Het gsm-kader ----------
+   Een moderne gsm in css: rand, scherm, statusbalk met een eiland, en de streep
+   onderaan. Alle maten in cqw van het toestel zelf (412 × 868: een scherm van
+   390 × 844 met 11 px rand), zodat het kader op elke grootte klopt. De statusbalk
+   neemt de kleur van de bovenkant van de app over (--sb, --sbt). */
+.gsm {
+  container-type: inline-size;
+  position: relative; isolation: isolate;
+  aspect-ratio: 412 / 868;
+}
+/* De behuizing is een ::before: een element kan zijn eigen cqw niet gebruiken,
+   een pseudo-element in het toestel wel. */
+.gsm::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  border-radius: 16cqw;
+  background: linear-gradient(145deg, #3a3a3f, #141416 38%, #0b0b0c 62%, #2c2c31);
+  box-shadow:
+    inset 0 0 0 .3cqw rgba(255,255,255,.14),
+    inset 0 0 0 1.3cqw #08080a,
+    0 2px 6px rgba(0,0,0,.25),
+    0 30px 60px -18px rgba(0,0,0,.55);
+}
+.gsm-scherm {
+  position: absolute; inset: 2.67cqw;
+  display: flex; flex-direction: column;
+  border-radius: 13.4cqw; overflow: hidden;
+  background: var(--sb, #fff);
+  /* overflow + border-radius op een laag in WebKit: zonder dit steekt de inhoud bij een transform uit de hoeken */
+  isolation: isolate; -webkit-mask-image: -webkit-radial-gradient(white, black);
+}
+.gsm-status {
+  flex: none; position: relative; height: 12.1cqw;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.2cqw 8.5cqw 0 10cqw;
+  color: var(--sbt, #111);
+  font: 600 4.1cqw/1 -apple-system, 'SF Pro Text', system-ui, sans-serif; letter-spacing: -.01em;
+}
+.gsm-status svg { width: 15cqw; height: auto; fill: currentColor; }
+.gsm-eiland {
+  position: absolute; left: 50%; top: 2.6cqw; translate: -50% 0;
+  width: 30cqw; height: 8.8cqw; border-radius: 99px; background: #000;
+}
+.gsm-scherm img, .gsm-scherm iframe {
+  flex: 1; min-height: 0; width: 100%; height: auto; border: 0; display: block;
+  object-fit: cover; object-position: top center;
+}
+.gsm-thuis {
+  position: absolute; left: 50%; bottom: 4.6cqw; translate: -50% 0; z-index: 2;
+  width: 33cqw; height: 1.25cqw; border-radius: 99px;
+  background: color-mix(in oklab, var(--sbt, #111) 80%, transparent);
+  pointer-events: none;
+}
+
+/* In een kaart: de gsm staat in het midden en loopt onderaan uit beeld,
+   op een grond die oplicht in het accent van het project. */
+.k-gsm {
+  background:
+    radial-gradient(70% 90% at 50% 105%, color-mix(in oklab, var(--acc) 34%, transparent), transparent 70%),
+    var(--bg-2);
+}
+.k-gsm .gsm {
+  position: absolute; left: 50%; top: 9%;
+  width: 32%; translate: -50% 0;
+  transition: translate .9s var(--ease);
+}
+.k-gsm .gsm-scherm img { transform: none; }
+.kaart.breed .k-gsm .gsm { width: 24%; }
+@media (hover: hover) and (pointer: fine) {
+  .kaart:hover .k-gsm .gsm { translate: -50% -4%; }
+  .kaart:hover .k-gsm .gsm-scherm img { transform: none; }
+}
+@media (max-width: 700px) { .k-gsm .gsm { width: 38%; } }
+
+/* ---------- Het venster met de gsm ---------- */
+.gsm-venster {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0;
+  background: transparent; color: var(--ink);
+  overflow: hidden;
+}
+.gsm-venster::backdrop {
+  background: color-mix(in oklab, var(--bg) 78%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+}
+.gsm-venster[open] { display: block; animation: gv-in .35s var(--ease) both; }
+.gsm-venster[open]::backdrop { animation: gv-dim .35s ease both; }
+.gsm-venster.sluit { animation: gv-uit .22s ease both; }
+.gsm-venster.sluit::backdrop { animation: gv-dim .22s ease reverse both; }
+@keyframes gv-in { from { opacity: 0; } }
+@keyframes gv-uit { to { opacity: 0; } }
+@keyframes gv-dim { from { opacity: 0; } }
+
+.gv-in {
+  height: 100%; display: flex; align-items: center; justify-content: center;
+  gap: clamp(32px, 5vw, 80px); padding: 32px;
+}
+/* De gsm staat op ware grootte (scherm 390 px breed) en krimpt enkel als het
+   venster te laag is: main.js zet --s. Het vak eromheen krimpt mee. */
+.gv-toestel {
+  --s: 1;
+  flex: none; width: calc(412px * var(--s)); height: calc(868px * var(--s));
+}
+.gv-toestel .gsm {
+  width: 412px; transform: scale(var(--s)); transform-origin: top left;
+  animation: gv-stijg .55s var(--ease) both;
+}
+@keyframes gv-stijg { from { translate: 0 24px; opacity: 0; } }
+.gsm-live { --sb: var(--sb-l, #fff); --sbt: var(--sbt-l, #111); }
+.gv-laadt {
+  position: absolute; inset: 12.1cqw 0 0; margin: 0;
+  display: grid; place-items: center;
+  background: var(--sb, #fff);
+  transition: opacity .4s ease;
+}
+.gv-laadt span {
+  width: 26px; height: 26px; border-radius: 50%;
+  border: 2.5px solid color-mix(in oklab, var(--sbt, #111) 18%, transparent);
+  border-top-color: color-mix(in oklab, var(--sbt, #111) 70%, transparent);
+  animation: draai .9s linear infinite;
+}
+@keyframes draai { to { rotate: 1turn; } }
+.gsm-live.geladen .gv-laadt { opacity: 0; pointer-events: none; }
+/* De app volgt in het venster het thema van het toestel; de statusbalk ook. */
+@media (prefers-color-scheme: dark) {
+  .gsm-live { --sb: var(--sb-d, var(--sb-l, #fff)); --sbt: var(--sbt-d, var(--sbt-l, #111)); }
+}
+
+.gv-zij { width: min(320px, 34vw); }
+.gv-boven {
+  margin: 0 0 12px; font: 700 13px/1 var(--f-titel); letter-spacing: .22em; text-transform: uppercase;
+  color: var(--acc, var(--goud));
+}
+.gv-titel {
+  margin: 0 0 14px; font: 800 clamp(40px, 4vw, 56px)/.92 var(--f-titel); text-transform: uppercase;
+  text-wrap: balance;
+}
+.gv-titel:focus { outline: none; }
+.gv-tekst { margin: 0 0 22px; color: var(--soft); }
+.gv-qr {
+  width: 136px; padding: 12px; margin-bottom: 22px;
+  background: #fff; border-radius: var(--r-m);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.gv-qr img { width: 112px; height: 112px; image-rendering: pixelated; }
+.gv-knoppen { margin: 0; }
+.gv-knop {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px;
+  border: 1px solid var(--line); border-radius: var(--r-s);
+  text-decoration: none; color: var(--ink); font-size: 15px;
+  transition: border-color .2s ease, color .2s ease, scale .12s ease;
+}
+.gv-knop span + span { margin-left: 6px; }
+.gv-knop:hover { border-color: var(--acc, var(--goud)); color: var(--acc, var(--goud)); }
+.gv-knop:active { scale: .97; }
+.gv-sluit {
+  position: absolute; top: 20px; right: 20px;
+  width: 44px; height: 44px; display: grid; place-items: center;
+  border: 1px solid var(--line); border-radius: var(--r-m);
+  background: color-mix(in oklab, var(--bg) 60%, transparent); cursor: pointer;
+  transition: border-color .2s ease;
+}
+.gv-sluit:hover { border-color: var(--dim); }
+.gv-sluit svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 1.8; fill: none; stroke-linecap: round; }
+@media (max-width: 900px) { .gv-zij .gv-qr { display: none; } }
+
 /* ---------- Voettekst ---------- */
 .voet {
   max-width: calc(var(--max) + 2 * var(--gutter)); margin: 0 auto;

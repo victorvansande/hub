@@ -47,7 +47,7 @@
       var l = b.dataset.lang;
       if (l === taal) return;
       try { localStorage.setItem('hub-lang', l); } catch (e) {}
-      overgang(function () { zetTaal(l); meldFilter(); });
+      overgang(function () { zetTaal(l); meldFilter(); document.dispatchEvent(new Event('hub-taal')); });
     });
   });
 
@@ -63,6 +63,89 @@
     try { localStorage.setItem('hub-modus', nieuw); } catch (e) {}
     overgang(function () { d.setAttribute('data-mode', nieuw); zetThemaKleur(); });
   });
+
+  /* ---------- Gsm-weergave ----------
+     Kaarten met data-gsm zijn apps die voor de gsm gemaakt zijn. Op een computer
+     (een muis en een breed venster) opent hun link een venster met de app live in
+     een gsm; op een gsm of tablet opent de link gewoon de site. Ctrl-, cmd- en
+     middelklik blijven een nieuw tabblad openen. */
+  var venster = document.querySelector('.gsm-venster');
+  var computer = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 761px)');
+  if (venster && venster.showModal) {
+    var toestel = venster.querySelector('.gv-toestel');
+    var live = venster.querySelector('.gsm-live');
+    var frame = venster.querySelector('.gv-frame');
+    var vTitel = venster.querySelector('.gv-titel');
+    var vNieuw = venster.querySelector('.gv-nieuw');
+    var vQr = venster.querySelector('.gv-qr img');
+    var vSluit = venster.querySelector('.gv-sluit');
+    var huidige = null;
+
+    function schaal() {
+      // ware grootte waar het kan; anders krimpt de gsm tot hij in de hoogte past
+      var s = Math.min(1, (innerHeight - 48) / 868);
+      toestel.style.setProperty('--s', Math.max(.5, s).toFixed(3));
+    }
+    function zetTitel() {
+      if (!huidige) return;
+      var naam = huidige.querySelector('.k-link').textContent;
+      vTitel.textContent = naam;
+      frame.title = naam;
+      vQr.alt = (taal === 'en' ? 'QR code to open ' : 'QR-code om ') + naam + (taal === 'en' ? ' on your phone' : ' op je gsm te openen');
+    }
+    function open(kaart) {
+      huidige = kaart;
+      var url = kaart.dataset.gsm;
+      var kader = kaart.querySelector('.gsm');
+      var st = getComputedStyle(kader);
+      ['sb', 'sb-d', 'sbt-d'].forEach(function (k) {
+        var w = st.getPropertyValue('--' + k).trim();
+        if (k === 'sb') live.style.setProperty('--sb-l', w || '#fff');
+        else if (w) live.style.setProperty('--' + k, w); else live.style.removeProperty('--' + k);
+      });
+      venster.style.setProperty('--acc', getComputedStyle(kaart).getPropertyValue('--acc'));
+      vNieuw.href = url;
+      vQr.src = 'assets/qr-' + kaart.dataset.qr + '.svg';
+      zetTitel();
+      live.classList.remove('geladen');
+      frame.onload = function () { if (frame.src && frame.src !== 'about:blank') live.classList.add('geladen'); };
+      frame.src = url;
+      schaal();
+      venster.classList.remove('sluit');
+      venster.showModal();
+      vTitel.focus();
+    }
+    function dicht() {
+      if (!venster.open || venster.classList.contains('sluit')) return;
+      var weg = function () {
+        venster.classList.remove('sluit');
+        venster.close();
+        frame.removeAttribute('src'); // stopt de app (en een camera die openstaat)
+        live.classList.remove('geladen');
+        if (huidige) huidige.querySelector('.k-link').focus({ preventScroll: true });
+        huidige = null;
+      };
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return weg();
+      venster.classList.add('sluit');
+      setTimeout(weg, 220);
+    }
+
+    document.querySelectorAll('.kaart[data-gsm] .k-link').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        if (!computer.matches || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+        e.preventDefault();
+        open(a.closest('.kaart'));
+      });
+    });
+    vSluit.addEventListener('click', dicht);
+    venster.addEventListener('cancel', function (e) { e.preventDefault(); dicht(); });
+    // een klik naast de gsm en het tekstvak sluit het venster
+    venster.addEventListener('click', function (e) {
+      if (e.target === venster || e.target.classList.contains('gv-in')) dicht();
+    });
+    addEventListener('resize', function () { if (venster.open) schaal(); });
+    document.addEventListener('hub-taal', zetTitel);
+  }
 
   /* ---------- Filters ---------- */
   var knoppen = document.querySelectorAll('.filters [data-filter]');
