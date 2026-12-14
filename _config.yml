@@ -1,0 +1,5 @@
+# GitHub Pages bouwt met Jekyll; dit houdt de werkbestanden van de site.
+exclude:
+  - README.md
+  - CLAUDE.md
+  - assets/og-source.html
