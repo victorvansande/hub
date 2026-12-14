@@ -26,7 +26,7 @@
   <link rel="preload" href="fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/familjen-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="fonts/fonts.css?v=1" />
-  <link rel="stylesheet" href="style.css?v=2" />
+  <link rel="stylesheet" href="style.css?v=3" />
 
   <!-- Taal en modus staan vast voor de eerste paint, zodat niets verspringt. -->
   <script>
@@ -67,17 +67,17 @@
     <section class="intro" aria-labelledby="titel">
       <p class="boventitel">Victor Van Sande</p>
       <h1 id="titel" class="titel">
-        <span data-en="Projects">Projecten</span><sup class="titel-aantal" aria-hidden="true">12</sup>
+        <span data-en="Projects">Projecten</span><sup class="titel-aantal" aria-hidden="true">11</sup>
       </h1>
       <p class="lead" data-en="Besides my work I regularly build sites and apps, usually because I needed one myself or for an organisation I am involved in. This page brings them together, each with a short explanation, a link to the site and the source code on GitHub.">Naast mijn werk bouw ik geregeld sites en apps, doorgaans omdat ik er zelf een nodig had of voor een organisatie waar ik bij betrokken ben. Deze pagina bundelt ze, elk met een korte uitleg, een link naar de site en de broncode op GitHub.</p>
     </section>
 
     <nav class="filters" aria-label="Filter de projecten" data-en-aria="Filter the projects">
-      <button type="button" data-filter="alles" aria-pressed="true"><span data-en="All">Alles</span><span class="f-n">12</span></button>
+      <button type="button" data-filter="alles" aria-pressed="true"><span data-en="All">Alles</span><span class="f-n">11</span></button>
       <button type="button" data-filter="app" aria-pressed="false"><span data-en="Apps">Apps</span><span class="f-n">6</span></button>
-      <button type="button" data-filter="gsm" aria-pressed="false"><span data-en="For phones">Voor de gsm</span><span class="f-n">4</span></button>
-      <button type="button" data-filter="gekkoo" aria-pressed="false"><span>Gekkoo</span><span class="f-n">3</span></button>
-      <button type="button" data-filter="evenement" aria-pressed="false"><span data-en="Events">Evenementen</span><span class="f-n">3</span></button>
+      <button type="button" data-filter="gsm" aria-pressed="false"><span data-en="For phones">Voor de gsm</span><span class="f-n">3</span></button>
+      <button type="button" data-filter="gekkoo" aria-pressed="false"><span>Gekkoo</span><span class="f-n">2</span></button>
+      <button type="button" data-filter="evenement" aria-pressed="false"><span data-en="Events">Evenementen</span><span class="f-n">2</span></button>
       <button type="button" data-filter="werk" aria-pressed="false"><span data-en="Study and work">Studie en werk</span><span class="f-n">2</span></button>
     </nav>
     <p class="sr-only" role="status" aria-live="polite" id="filter-status"></p>
@@ -213,30 +213,13 @@
         </div>
       </article>
 
-      <article class="kaart" data-cat="gekkoo evenement gsm" data-gsm="https://puzzel.victorvansande.workers.dev/" data-qr="puzzel" style="--a:#ff9147; --a-l:#b04d0c">
-        <figure class="k-beeld k-gsm">
-          <div class="gsm" style="--sb:#fdfefe">
-            <div class="gsm-scherm">
-              <div class="gsm-status" aria-hidden="true"><span>9:41</span><i class="gsm-eiland"></i><svg viewBox="0 0 54 12"><path d="M1 9h2v2H1zM5 7h2v4H5zM9 5h2v6H9zM13 3h2v8h-2z"/><path d="M27 4.2a8 8 0 0 1 10 0l-1.2 1.4a6 6 0 0 0-7.6 0zM29.4 7a4.4 4.4 0 0 1 5.2 0L32 10z"/><rect x="40" y="2" width="11" height="8" rx="2" fill="none" stroke="currentColor"/><rect x="41.5" y="3.5" width="7" height="5" rx="1"/><rect x="52" y="4.5" width="1.4" height="3" rx=".7"/></svg></div>
-              <img src="assets/shots/puzzel-gsm.webp" width="480" height="981" loading="lazy" alt="De steunpuzzel op een gsm: de titel De grote steunpuzzel en de eerste stap, Kies je stukje." data-en-alt="The support puzzle on a phone: the title De grote steunpuzzel and the first step, choosing your piece." />
-            </div>
-            <i class="gsm-thuis" aria-hidden="true"></i>
-          </div>
-        </figure>
-        <div class="k-tekst">
-          <p class="k-meta"><span class="k-nr">10</span><span data-en="Event · Gekkoo · For phones">Evenement · Gekkoo · Voor de gsm</span></p>
-          <h2 class="k-titel"><a class="k-link" href="https://puzzel.victorvansande.workers.dev/" data-en="The Gekkoo support puzzle">De Gekkoo-steunpuzzel</a></h2>
-          <p class="k-uitleg" data-en="The page behind the QR code at Gekkoo's thank-you party: whoever buys a puzzle piece decorates it and adds it to the big puzzle, and so supports the organisation's work directly.">De pagina achter de QR-code op het bedankingsfeest van Gekkoo: wie een puzzelstukje koopt, versiert het en legt het op de grote puzzel, en steunt zo rechtstreeks de werking.</p>
-          <p class="k-voet"><span class="k-adres">puzzel.victorvansande.workers.dev<span class="k-pijl" aria-hidden="true">↗</span></span><a class="k-code" href="https://github.com/victorvansande/puzzel" data-en="Source code">Broncode</a></p>
-        </div>
-      </article>
 
       <article class="kaart" data-cat="gekkoo evenement" style="--a:#ffc94a; --a-l:#8a6400">
         <figure class="k-beeld">
           <img src="assets/shots/splash-1200.webp" srcset="assets/shots/splash-600.webp 600w, assets/shots/splash-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 50vw" width="1200" height="750" loading="lazy" alt="Gekkoo for Color: de opening van het spel, met de tekst dat alle kleur gestolen is en een timer van 25 minuten." data-en-alt="Gekkoo for Color: the opening of the game, saying all colour has been stolen, with a 25-minute timer." />
         </figure>
         <div class="k-tekst">
-          <p class="k-meta"><span class="k-nr">11</span><span data-en="Game · Team building">Spel · Teambuilding</span></p>
+          <p class="k-meta"><span class="k-nr">10</span><span data-en="Game · Team building">Spel · Teambuilding</span></p>
           <h2 class="k-titel"><a class="k-link" href="https://victorvansande.github.io/splash/">Gekkoo for Color</a></h2>
           <p class="k-uitleg" data-en="A game for the team building at Gekkoo: pairs look for a secret colour code in every room. Each correct code colours that room on the floor plan and gives one digit of the safe's code.">Een spel voor de teambuilding bij Gekkoo: duo's zoeken per kamer een geheime kleurcode. Elke juiste code kleurt die kamer in op de plattegrond en levert een cijfer van de kluiscode op.</p>
           <p class="k-voet"><span class="k-adres">victorvansande.github.io/splash<span class="k-pijl" aria-hidden="true">↗</span></span><a class="k-code" href="https://github.com/victorvansande/splash" data-en="Source code">Broncode</a></p>
@@ -248,7 +231,7 @@
           <img src="assets/shots/bierfeesten-1200.webp" srcset="assets/shots/bierfeesten-600.webp 600w, assets/shots/bierfeesten-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 50vw" width="1200" height="750" loading="lazy" alt="Het logo van de Herentalse Bierfeesten op een gele achtergrond." data-en-alt="The logo of the Herentalse Bierfeesten on a yellow background." />
         </figure>
         <div class="k-tekst">
-          <p class="k-meta"><span class="k-nr">12</span><span data-en="Live · Event">Live · Evenement</span></p>
+          <p class="k-meta"><span class="k-nr">11</span><span data-en="Live · Event">Live · Evenement</span></p>
           <h2 class="k-titel"><a class="k-link" href="https://bierfeesten.victorvansande.workers.dev/">Herentalse Bierfeesten</a></h2>
           <p class="k-uitleg" data-en="A live beer counter for the projector in the hall and for everyone's phone: how many litres have been drunk so far, per table and in total. The figures come straight from the till system.">Een live bierteller voor de beamer in de zaal en voor iedereen op gsm: hoeveel liter er al gedronken is, per tafel en in totaal. De cijfers komen rechtstreeks uit het kassasysteem.</p>
           <p class="k-voet"><span class="k-adres">bierfeesten.victorvansande.workers.dev<span class="k-pijl" aria-hidden="true">↗</span></span><a class="k-code" href="https://github.com/victorvansande/bierfeesten" data-en="Source code">Broncode</a></p>
@@ -294,6 +277,6 @@
     <p class="voet-klein" data-en="Built by hand, without a framework. Last updated Dec 2026.">Met de hand gebouwd, zonder framework. Laatst bijgewerkt dec 2026.</p>
   </footer>
 
-  <script src="main.js?v=2" defer></script>
+  <script src="main.js?v=3" defer></script>
 </body>
 </html>

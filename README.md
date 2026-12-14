@@ -21,9 +21,8 @@ in `data-en`), `style.css` en `main.js` (taal, licht en donker, filters).
 | 07 | Bonsai-almanak (gsm) | victorvansande.github.io/bonsai | bonsai |
 | 08 | Slaap van Victor (gsm) | victorvansande.github.io/sleeper | sleeper |
 | 09 | GekkooPedia | gekkoo.victorvansande.workers.dev | gekkoopedia |
-| 10 | De Gekkoo-steunpuzzel (gsm) | puzzel.victorvansande.workers.dev | puzzel |
-| 11 | Gekkoo for Color | victorvansande.github.io/splash | splash |
-| 12 | Herentalse Bierfeesten | bierfeesten.victorvansande.workers.dev | bierfeesten |
+| 10 | Gekkoo for Color | victorvansande.github.io/splash | splash |
+| 11 | Herentalse Bierfeesten | bierfeesten.victorvansande.workers.dev | bierfeesten |
 
 `thesis/index.html` is een kopie van `visualisatie/macht-van-misleiding.html` uit
 de repo Thesis, die zelf geen GitHub Pages heeft. Enkel de kop is toegevoegd
@@ -31,12 +30,13 @@ de repo Thesis, die zelf geen GitHub Pages heeft. Enkel de kop is toegevoegd
 ze hier opnieuw.
 
 Bewust niet opgenomen (Victors keuze, dec 2026): het streepkarton van KSA
-(streep) en Operatie Erfpacht. Ook niet: de kopieën van GekkooPedia (website,
+(streep), Operatie Erfpacht en de Gekkoo-steunpuzzel (puzzel). Ook niet: de kopieën van GekkooPedia (website,
 gekkooessen) en de lege repo's essen en gekkoo-website.
 
 ## Apps voor de gsm
 
-Projecten die voor een gsm gemaakt zijn (Victors vraag, dec 2026) staan in de
+Projecten die voor een gsm gemaakt zijn (Victors vraag, dec 2026: Aligno, de
+Bonsai-almanak en Slaap van Victor) staan in de
 kaart in een gsm-kader (`.k-gsm` met `.gsm`), met een screenshot op 390 × 797
 (het scherm van een gsm onder de statusbalk). Hun kaart draagt `data-gsm` (het
 adres) en `data-qr` (de naam van `assets/qr-<naam>.svg`). Op een computer (muis
