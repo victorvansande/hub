@@ -2,7 +2,10 @@
 
 Eén pagina die alle sites en apps van Victor Van Sande bundelt, elk met een
 korte uitleg, een voorbeeldbeeld en een link naar de site. Geen links naar de
-broncode (Victors vraag, dec 2026). Live op `https://victorvansande.github.io/hub/` (GitHub Pages,
+broncode (Victors vraag, dec 2026). Onderaan elke kaart staat een korte actie
+("Open de app", "Bezoek de site", "Probeer de demo") en nooit het adres zelf: de
+adressen op github.io en workers.dev verraden dat het om repo's gaat (Victors
+vraag, dec 2026). Live op `https://victorvansande.github.io/hub/` (GitHub Pages,
 branch `main`, map `/ (root)`).
 
 Geen framework en geen build: `index.html` (inhoud, Nederlands inline en Engels
@@ -19,7 +22,7 @@ in `data-en`), `style.css` en `main.js` (taal, licht en donker, filters).
 | 05 | Aligno (gsm) | victorvansande.github.io/aligno | aligno |
 | 06 | De Macht van Misleiding | `thesis/` op deze site | Thesis |
 | 07 | Bonsai-almanak (gsm) | victorvansande.github.io/bonsai | bonsai |
-| 08 | Slaap van Victor (gsm, demo) | `sleeper/` op deze site | sleeper |
+| 08 | Slaaptracker (gsm, demo) | `sleeper/` op deze site | sleeper |
 | 09 | GekkooPedia | gekkoo.victorvansande.workers.dev | gekkoopedia |
 | 10 | KSA Herentals | www.ksaherentals.be | (geen repo) |
 | 11 | Gekkoo for Color | victorvansande.github.io/splash | splash |
@@ -31,7 +34,7 @@ de repo Thesis, die zelf geen GitHub Pages heeft. Enkel de kop is aangepast
 zelf gehost in `thesis/fonts/` in plaats van bij Google Fonts. Wie de visualisatie in Thesis aanpast, kopieert
 ze hier opnieuw.
 
-`sleeper/index.html` is een demo van Slaap van Victor (Victors vraag, dec 2026):
+`sleeper/index.html` is een demo van de slaaptracker (Victors vraag, dec 2026; op de hub heet ze "Slaaptracker", in de app zelf blijft het logo "slaap van victor"):
 dezelfde pagina als de echte, met 30 nachten verzonnen gegevens (14 november tot
 13 december 2026, gemaakt met een eenvoudig model, geen echte metingen). De echte
 pagina staat versleuteld in de repo sleeper en blijft daar; de hub verwijst er
@@ -53,7 +56,7 @@ gekkooessen) en de lege repo's essen en gekkoo-website.
 ## Apps voor de gsm
 
 Projecten die voor een gsm gemaakt zijn (Victors vraag, dec 2026: Aligno, de
-Bonsai-almanak en Slaap van Victor) staan in de
+Bonsai-almanak en de slaaptracker) staan in de
 kaart in een gsm-kader (`.k-gsm` met `.gsm`), met een screenshot op 390 × 797
 (het scherm van een gsm onder de statusbalk). Hun kaart draagt `data-gsm` (het
 adres) en `data-qr` (de naam van `assets/qr-<naam>.svg`). Op een computer (muis
