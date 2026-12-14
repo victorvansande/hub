@@ -26,8 +26,9 @@ in `data-en`), `style.css` en `main.js` (taal, licht en donker, filters).
 | 12 | Herentalse Bierfeesten | bierfeesten.victorvansande.workers.dev | bierfeesten |
 
 `thesis/index.html` is een kopie van `visualisatie/macht-van-misleiding.html` uit
-de repo Thesis, die zelf geen GitHub Pages heeft. Enkel de kop is toegevoegd
-(tekenset, viewport, noindex). Wie de visualisatie in Thesis aanpast, kopieert
+de repo Thesis, die zelf geen GitHub Pages heeft. Enkel de kop is aangepast
+(tekenset, viewport, noindex) en de lettertypes (Archivo en IBM Plex Mono) staan
+zelf gehost in `thesis/fonts/` in plaats van bij Google Fonts. Wie de visualisatie in Thesis aanpast, kopieert
 ze hier opnieuw.
 
 `sleeper/index.html` is een demo van Slaap van Victor (Victors vraag, dec 2026):
@@ -90,4 +91,6 @@ gebruiken. De QR-codes zijn gemaakt met het npm-pakket `qrcode` en nagelezen met
 ## Lettertypes
 
 Big Shoulders Display en Familjen Grotesk, zelf gehost uit de pakketten van
-Fontsource (SIL OFL 1.1, licenties in `fonts/`), dezelfde als op het cv.
+Fontsource (SIL OFL 1.1, licenties in `fonts/`), dezelfde als op het cv. De demo
+van Slaap (Figtree) en de masterproef (Archivo, IBM Plex Mono) hebben hun eigen
+map `fonts/`. Geen enkele pagina laadt iets van Google Fonts.
