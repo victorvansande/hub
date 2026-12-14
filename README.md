@@ -41,7 +41,9 @@ zegt dat de gegevens verzonnen zijn. Echte gegevens horen nooit in deze repo.
 
 Screenshots tonen altijd een rustige toestand: na het laden van animaties, met
 algemene inhoud. Kwick staat op Antwerpen (niet de eigen woonplaats) zonder
-weerwaarschuwing, de Bierfeesten in hun demo (`?demo`) na een halve minuut.
+weerwaarschuwing, de Bierfeesten in hun demo (`?demo`) na een halve minuut, de
+Bonsai-almanak op het scherm van vandaag met een verzonnen bonsai (Kiko), zonder de
+namen van wie hem kreeg (Victors vraag).
 
 Bewust niet opgenomen (Victors keuze, dec 2026): het streepkarton van KSA
 (streep), Operatie Erfpacht en de Gekkoo-steunpuzzel (puzzel). Ook niet: de kopieën van GekkooPedia (website,
