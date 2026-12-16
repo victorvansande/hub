@@ -26,7 +26,7 @@
   <link rel="preload" href="fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/familjen-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="fonts/fonts.css?v=1" />
-  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="style.css?v=6" />
 
   <!-- Taal en modus staan vast voor de eerste paint, zodat niets verspringt. -->
   <script>
@@ -70,6 +70,26 @@
         <span data-en="Projects">Projecten</span><sup class="titel-aantal" aria-hidden="true">12</sup>
       </h1>
       <p class="lead" data-en="Besides my work I regularly build sites and apps, usually because I needed one myself or for an organisation I am involved in. This page brings them together, each with a short explanation and a link.">Naast mijn werk bouw ik geregeld sites en apps, doorgaans omdat ik er zelf een nodig had of voor een organisatie waar ik bij betrokken ben. Deze pagina bundelt ze, elk met een korte uitleg en een link.</p>
+      <!-- Inhoud: alle projecten op een rij, zodat je ziet wat er is zonder de hele
+           pagina af te scrollen (dec 2026, Victors vraag om meer overzicht). Volgt de
+           filters: wat niet past, staat gedempt; een klik erop zet de filter terug op Alles. -->
+      <nav class="inhoud" aria-labelledby="inhoud-kop">
+        <p class="inhoud-kop" id="inhoud-kop" data-en="Contents">Inhoud</p>
+        <ol>
+        <li style="--a:#e0a870; --a-l:#975d22"><a href="#p-cv"><span class="i-nr">01</span><span class="i-naam" data-en="CV and portfolio">Cv en portfolio</span></a></li>
+        <li style="--a:#f0566e; --a-l:#b3283c"><a href="#p-orbit"><span class="i-nr">02</span><span class="i-naam">Orbit</span></a></li>
+        <li style="--a:#9a8cff; --a-l:#4f3fd1"><a href="#p-kwick"><span class="i-nr">03</span><span class="i-naam">Kwick Weather</span></a></li>
+        <li style="--a:#f07fb0; --a-l:#a8306a"><a href="#p-color"><span class="i-nr">04</span><span class="i-naam">My True Colors</span></a></li>
+        <li style="--a:#6cc3b5; --a-l:#1f7a6d"><a href="#p-aligno"><span class="i-nr">05</span><span class="i-naam">Aligno</span></a></li>
+        <li style="--a:#e0574c; --a-l:#b3302a"><a href="#p-thesis"><span class="i-nr">06</span><span class="i-naam">De Macht van Misleiding</span></a></li>
+        <li style="--a:#d9534a; --a-l:#a3302a"><a href="#p-bonsai"><span class="i-nr">07</span><span class="i-naam" data-en="Bonsai almanac">Bonsai-almanak</span></a></li>
+        <li style="--a:#b48ad8; --a-l:#7a4aa3"><a href="#p-slaap"><span class="i-nr">08</span><span class="i-naam" data-en="Sleep tracker">Slaaptracker</span></a></li>
+        <li style="--a:#7f98ff; --a-l:#2846b8"><a href="#p-gekkoopedia"><span class="i-nr">09</span><span class="i-naam">GekkooPedia</span></a></li>
+        <li style="--a:#6fb2ec; --a-l:#1f5f9e"><a href="#p-ksa"><span class="i-nr">10</span><span class="i-naam">KSA Herentals</span></a></li>
+        <li style="--a:#ffc94a; --a-l:#8a6400"><a href="#p-splash"><span class="i-nr">11</span><span class="i-naam">Gekkoo for Color</span></a></li>
+        <li style="--a:#f2d23b; --a-l:#806500"><a href="#p-bierfeesten"><span class="i-nr">12</span><span class="i-naam">Herentalse Bierfeesten</span></a></li>
+        </ol>
+      </nav>
     </section>
 
     <nav class="filters" aria-label="Filter de projecten" data-en-aria="Filter the projects">
@@ -87,19 +107,19 @@
       <!-- Elke kaart: één link over de hele kaart (::after van .k-link). Geen link naar de
            broncode (Victors vraag, dec 2026). Het accent per kaart komt uit het project zelf. -->
 
-      <article class="kaart breed" data-cat="werk" style="--a:#e0a870; --a-l:#975d22">
+      <article id="p-cv" class="kaart breed" data-cat="werk" style="--a:#e0a870; --a-l:#975d22">
         <figure class="k-beeld">
           <img src="assets/shots/cv-1200.webp" srcset="assets/shots/cv-600.webp 600w, assets/shots/cv-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 60vw" width="1200" height="750" alt="De openingspagina van het cv: de naam met het portret bij een zonsverduistering." data-en-alt="The opening page of the CV: the name with the portrait beside a solar eclipse." />
         </figure>
         <div class="k-tekst">
           <p class="k-meta"><span class="k-nr">01</span><span data-en="Website · NL and EN">Site · NL en EN</span></p>
           <h2 class="k-titel"><a class="k-link" href="https://victorvansande.be" data-en="CV and portfolio">Cv en portfolio</a></h2>
-          <p class="k-uitleg" data-en="My CV as a website, with portfolio, photography and references. Short on time? Read the compact version or watch the 8-second showreel. The CV itself is there as a PDF too, in Dutch and English.">Mijn cv als website, met portfolio, fotografie en referenties. Wie weinig tijd heeft, leest de compacte versie of bekijkt de showreel van 8 s. Het cv zelf staat er ook als PDF, in het Nederlands en het Engels.</p>
+          <p class="k-uitleg" data-en="My CV as a website, with portfolio, photography and references. Short on time? Read the compact version. The CV itself is there as a PDF too, in Dutch and English.">Mijn cv als website, met portfolio, fotografie en referenties. Wie weinig tijd heeft, leest de compacte versie. Het cv zelf staat er ook als PDF, in het Nederlands en het Engels.</p>
           <p class="k-voet"><span class="k-adres" data-en="Visit the site">Bezoek de site<span class="k-pijl" aria-hidden="true">↗</span></span></p>
         </div>
       </article>
 
-      <article class="kaart" data-cat="app" style="--a:#f0566e; --a-l:#b3283c">
+      <article id="p-orbit" class="kaart" data-cat="app" style="--a:#f0566e; --a-l:#b3283c">
         <figure class="k-beeld">
           <img src="assets/shots/orbit-1200.webp" srcset="assets/shots/orbit-600.webp 600w, assets/shots/orbit-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 50vw" width="1200" height="750" loading="lazy" alt="Orbit: taken als kometen rond een rode kern, met de lijst van taken links." data-en-alt="Orbit: tasks as comets around a red core, with the task list on the left." />
         </figure>
@@ -111,7 +131,7 @@
         </div>
       </article>
 
-      <article class="kaart" data-cat="app" style="--a:#9a8cff; --a-l:#4f3fd1">
+      <article id="p-kwick" class="kaart" data-cat="app" style="--a:#9a8cff; --a-l:#4f3fd1">
         <figure class="k-beeld">
           <img src="assets/shots/kwick-1200.webp" srcset="assets/shots/kwick-600.webp 600w, assets/shots/kwick-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 50vw" width="1200" height="750" loading="lazy" alt="Kwick Weather: het weer in Antwerpen, met kaarten voor nu, neerslag, wind en gevoelstemperatuur." data-en-alt="Kwick Weather: the weather in Antwerp, with cards for now, precipitation, wind and feels-like temperature." />
         </figure>
@@ -123,7 +143,7 @@
         </div>
       </article>
 
-      <article class="kaart" data-cat="app" style="--a:#f07fb0; --a-l:#a8306a">
+      <article id="p-color" class="kaart" data-cat="app" style="--a:#f07fb0; --a-l:#a8306a">
         <figure class="k-beeld">
           <img src="assets/shots/color-1200.webp" srcset="assets/shots/color-600.webp 600w, assets/shots/color-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 50vw" width="1200" height="750" loading="lazy" alt="My True Colors: de eerste stap, een raster van kleurfamilies zoals rood, bordeaux, roze en oranje." data-en-alt="My True Colors: the first step, a grid of colour families such as red, burgundy, pink and orange." />
         </figure>
@@ -135,12 +155,12 @@
         </div>
       </article>
 
-      <article class="kaart" data-cat="app gsm" data-gsm="https://victorvansande.github.io/aligno/" data-qr="aligno" style="--a:#6cc3b5; --a-l:#1f7a6d">
+      <article id="p-aligno" class="kaart" data-cat="app gsm" data-gsm="https://victorvansande.github.io/aligno/" data-qr="aligno" style="--a:#6cc3b5; --a-l:#1f7a6d">
         <figure class="k-beeld k-gsm">
           <div class="gsm" style="--sb:#fafafb">
             <div class="gsm-scherm">
               <div class="gsm-status" aria-hidden="true"><span>9:41</span><i class="gsm-eiland"></i><svg viewBox="0 0 54 12"><path d="M1 9h2v2H1zM5 7h2v4H5zM9 5h2v6H9zM13 3h2v8h-2z"/><path d="M27 4.2a8 8 0 0 1 10 0l-1.2 1.4a6 6 0 0 0-7.6 0zM29.4 7a4.4 4.4 0 0 1 5.2 0L32 10z"/><rect x="40" y="2" width="11" height="8" rx="2" fill="none" stroke="currentColor"/><rect x="41.5" y="3.5" width="7" height="5" rx="1"/><rect x="52" y="4.5" width="1.4" height="3" rx=".7"/></svg></div>
-              <img src="assets/shots/aligno-gsm.webp" width="480" height="981" loading="lazy" alt="Aligno op een gsm: het startscherm met drie stappen om een fotoreeks te beginnen." data-en-alt="Aligno on a phone: the start screen with three steps to begin a photo series." />
+              <img src="assets/shots/aligno-gsm.webp" width="480" height="981" loading="lazy" alt="Aligno op een gsm: het startscherm, met als voorbeeld een huis dat maand na maand groeit." data-en-alt="Aligno on a phone: the start screen, with a house that grows month by month as an example." />
             </div>
             <i class="gsm-thuis" aria-hidden="true"></i>
           </div>
@@ -153,7 +173,7 @@
         </div>
       </article>
 
-      <article class="kaart breed" data-cat="werk" style="--a:#e0574c; --a-l:#b3302a">
+      <article id="p-thesis" class="kaart breed" data-cat="werk" style="--a:#e0574c; --a-l:#b3302a">
         <figure class="k-beeld">
           <img src="assets/shots/thesis-1200.webp" srcset="assets/shots/thesis-600.webp 600w, assets/shots/thesis-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 60vw" width="1200" height="750" loading="lazy" alt="De visualisatie van de masterproef: de titel De Macht van Misleiding met de kernbevindingen eronder." data-en-alt="The visualisation of the master's thesis: the title De Macht van Misleiding with the key findings below." />
         </figure>
@@ -165,7 +185,7 @@
         </div>
       </article>
 
-      <article class="kaart" data-cat="app gsm" data-gsm="https://victorvansande.github.io/bonsai/" data-qr="bonsai" style="--a:#d9534a; --a-l:#a3302a">
+      <article id="p-bonsai" class="kaart" data-cat="app gsm" data-gsm="https://victorvansande.github.io/bonsai/" data-qr="bonsai" style="--a:#d9534a; --a-l:#a3302a">
         <figure class="k-beeld k-gsm">
           <div class="gsm" style="--sb:#ecebe5; --sb-d:#12151b; --sbt-d:#f2f2f2">
             <div class="gsm-scherm">
@@ -183,7 +203,7 @@
         </div>
       </article>
 
-      <article class="kaart" data-cat="app gsm" data-gsm="sleeper/" data-qr="sleeper" style="--a:#b48ad8; --a-l:#7a4aa3">
+      <article id="p-slaap" class="kaart" data-cat="app gsm" data-gsm="sleeper/" data-qr="sleeper" style="--a:#b48ad8; --a-l:#7a4aa3">
         <figure class="k-beeld k-gsm">
           <div class="gsm" style="--sb:#f9f0e5">
             <div class="gsm-scherm">
@@ -201,7 +221,7 @@
         </div>
       </article>
 
-      <article class="kaart" data-cat="jeugdwerk" style="--a:#7f98ff; --a-l:#2846b8">
+      <article id="p-gekkoopedia" class="kaart" data-cat="jeugdwerk" style="--a:#7f98ff; --a-l:#2846b8">
         <figure class="k-beeld">
           <img src="assets/shots/gekkoopedia-1200.webp" srcset="assets/shots/gekkoopedia-600.webp 600w, assets/shots/gekkoopedia-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 50vw" width="1200" height="750" loading="lazy" alt="GekkooPedia: de openingspagina met een zoekbalk en de basisprincipes van Gekkoo." data-en-alt="GekkooPedia: the opening page with a search bar and the core principles of Gekkoo." />
         </figure>
@@ -213,7 +233,7 @@
         </div>
       </article>
 
-      <article class="kaart" data-cat="jeugdwerk" style="--a:#6fb2ec; --a-l:#1f5f9e">
+      <article id="p-ksa" class="kaart" data-cat="jeugdwerk" style="--a:#6fb2ec; --a-l:#1f5f9e">
         <figure class="k-beeld">
           <img src="assets/shots/ksa-1200.webp" srcset="assets/shots/ksa-600.webp 600w, assets/shots/ksa-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 50vw" width="1200" height="750" loading="lazy" alt="De startpagina van ksaherentals.be: het logo, het menu en een welkomsttekst." data-en-alt="The home page of ksaherentals.be: the logo, the menu and a welcome text." />
         </figure>
@@ -225,9 +245,9 @@
         </div>
       </article>
 
-      <article class="kaart" data-cat="jeugdwerk evenement" style="--a:#ffc94a; --a-l:#8a6400">
+      <article id="p-splash" class="kaart" data-cat="jeugdwerk evenement" style="--a:#ffc94a; --a-l:#8a6400">
         <figure class="k-beeld">
-          <img src="assets/shots/splash-1200.webp" srcset="assets/shots/splash-600.webp 600w, assets/shots/splash-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 50vw" width="1200" height="750" loading="lazy" alt="Gekkoo for Color: de opening van het spel, met de tekst dat alle kleur gestolen is en een timer van 25 minuten." data-en-alt="Gekkoo for Color: the opening of the game, saying all colour has been stolen, with a 25-minute timer." />
+          <img src="assets/shots/splash-1200.webp" srcset="assets/shots/splash-600.webp 600w, assets/shots/splash-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 50vw" width="1200" height="750" loading="lazy" alt="Gekkoo for Color: de opening van het spel, een dossier op een grijze werktafel met de tekst dat alle kleur gestolen is en een timer van 25 minuten." data-en-alt="Gekkoo for Color: the opening of the game, a file on a grey worktable saying all colour has been stolen, with a 25-minute timer." />
         </figure>
         <div class="k-tekst">
           <p class="k-meta"><span class="k-nr">11</span><span data-en="Game · Team building">Spel · Teambuilding</span></p>
@@ -237,7 +257,7 @@
         </div>
       </article>
 
-      <article class="kaart" data-cat="evenement" style="--a:#f2d23b; --a-l:#806500">
+      <article id="p-bierfeesten" class="kaart" data-cat="evenement" style="--a:#f2d23b; --a-l:#806500">
         <figure class="k-beeld">
           <img src="assets/shots/bierfeesten-1200.webp" srcset="assets/shots/bierfeesten-600.webp 600w, assets/shots/bierfeesten-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 50vw" width="1200" height="750" loading="lazy" alt="De Herentalse Bierfeesten in hun demo: het tafelplan van de zalen, het totaal in liter in het midden en rechts de dorstigste tafels en populairste bieren." data-en-alt="The Herentalse Bierfeesten in their demo: the floor plan of the halls, the total in litres in the middle and on the right the thirstiest tables and most popular beers." />
         </figure>
@@ -287,6 +307,6 @@
     <p class="voet-klein" data-en="Built by hand, without a framework. Last updated Dec 2026.">Met de hand gebouwd, zonder framework. Laatst bijgewerkt dec 2026.</p>
   </footer>
 
-  <script src="main.js?v=5" defer></script>
+  <script src="main.js?v=6" defer></script>
 </body>
 </html>

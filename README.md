@@ -47,7 +47,11 @@ Screenshots tonen altijd een rustige toestand: na het laden van animaties, met
 algemene inhoud. Kwick staat op Antwerpen (niet de eigen woonplaats) zonder
 weerwaarschuwing, de Bierfeesten in hun demo (`?demo`) na een halve minuut, de
 Bonsai-almanak op het scherm van vandaag met een verzonnen bonsai (Kiko), zonder de
-namen van wie hem kreeg (Victors vraag).
+namen van wie hem kreeg (Victors vraag). Orbit zonder het uitlegvenster van het
+eerste bezoek ("Naar mijn taken" aangeklikt), Aligno op het laatste beeld van het
+huis op de startpagina ("Month 8", dat even blijft staan). Werden projecten
+bijgewerkt, fotografeer ze dan opnieuw (laatst op 16 dec 2026: cv, Orbit, Aligno,
+de masterproef, Gekkoo for Color en de Bierfeesten).
 
 Bewust niet opgenomen (Victors keuze, dec 2026): het streepkarton van KSA
 (streep), Operatie Erfpacht en de Gekkoo-steunpuzzel (puzzel). Ook niet: de kopieën van GekkooPedia (website,
@@ -73,6 +77,14 @@ behuizing staat op `.gsm::before`, omdat een element zijn eigen `cqw` niet kan
 gebruiken. De QR-codes zijn gemaakt met het npm-pakket `qrcode` en nagelezen met
 `jsqr`.
 
+## Inhoud
+
+Onder de titel staat naast de inleiding een inhoudstafel (`nav.inhoud`) met alle
+projecten, het nummer in het accent van het project (Victors vraag om meer
+overzicht, dec 2026). Elke kaart heeft een id (`p-<naam>`) waar die links naar
+springen. Valt een project buiten de gekozen filter, dan staat het gedempt
+(`.uit`); een klik erop zet de filter eerst terug op Alles.
+
 ## Een project toevoegen
 
 1. Screenshot op 1440 × 900 of 1280 × 800 (16:10), bovenaan de pagina, pas als
@@ -82,7 +94,10 @@ gebruiken. De QR-codes zijn gemaakt met het npm-pakket `qrcode` en nagelezen met
    evenement, werk), een accent `--a` (donker) en `--a-l` (licht, donker genoeg
    voor 4,5:1 op `#f6f1ea`), en de Engelse tekst in `data-en` en `data-en-alt`.
 3. Het nummer van de volgende kaarten, de tellers bij de filters en het getal bij
-   de titel (`.titel-aantal`, ook in `assets/og-source.html`) ophogen.
+   de titel (`.titel-aantal`, ook in `assets/og-source.html`) ophogen, en een regel
+   in de inhoudstafel (`nav.inhoud`) met hetzelfde accent en een id `p-<naam>` op
+   de kaart. Bij meer dan twaalf projecten ook het aantal rijen van de tafel in
+   `style.css` aanpassen (`grid-template-rows`).
 4. Cache-versie `?v=N` bij `style.css` en `main.js` ophogen als die wijzigen.
 
 ## Linkafbeelding

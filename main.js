@@ -1,5 +1,5 @@
 /* Projecten · Victor Van Sande
-   Drie dingen: de taal (NL en EN), licht en donker, en de filters.
+   De taal (NL en EN), licht en donker, de gsm-weergave, de filters en de inhoud.
    Het Nederlands staat in de html; het Engels in data-en (tekst), data-en-alt
    (beschrijving van een beeld) en data-en-aria (label voor schermlezers). */
 (function () {
@@ -175,8 +175,22 @@
       }
     });
     knoppen.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.filter === f)); });
+    inhoud.forEach(function (a) {
+      var k = document.querySelector(a.getAttribute('href'));
+      a.parentNode.classList.toggle('uit', !!k && k.hidden);
+    });
     meldFilter();
   }
+
+  /* Inhoud: een project dat buiten de filter valt, is verborgen; een klik erop zet
+     de filter eerst terug op Alles, zodat de sprong altijd een kaart vindt. */
+  var inhoud = document.querySelectorAll('.inhoud a');
+  inhoud.forEach(function (a) {
+    a.addEventListener('click', function () {
+      var k = document.querySelector(a.getAttribute('href'));
+      if (k && k.hidden) filter('alles');
+    });
+  });
 
   knoppen.forEach(function (b) {
     b.addEventListener('click', function () {
