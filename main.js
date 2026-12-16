@@ -179,12 +179,14 @@
       var k = document.querySelector(a.getAttribute('href'));
       a.parentNode.classList.toggle('uit', !!k && k.hidden);
     });
+    if (inhoudNav) inhoudNav.classList.toggle('gefilterd', f !== 'alles');
     meldFilter();
   }
 
   /* Inhoud: een project dat buiten de filter valt, is verborgen; een klik erop zet
      de filter eerst terug op Alles, zodat de sprong altijd een kaart vindt. */
   var inhoud = document.querySelectorAll('.inhoud a');
+  var inhoudNav = document.querySelector('.inhoud');
   inhoud.forEach(function (a) {
     a.addEventListener('click', function () {
       var k = document.querySelector(a.getAttribute('href'));

@@ -23,10 +23,13 @@
   <link rel="icon" href="assets/icons/favicon-32.png?v=1" sizes="32x32" type="image/png" />
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png?v=1" />
 
+  <!-- Ook 700 (de tellertjes in de filters): met de terugvalletter brak die rij op
+       768 px op twee regels en sprong de pagina 48 px (audit dec 2026). -->
   <link rel="preload" href="fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/big-shoulders-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/familjen-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="fonts/fonts.css?v=1" />
-  <link rel="stylesheet" href="style.css?v=6" />
+  <link rel="stylesheet" href="style.css?v=9" />
 
   <!-- Taal en modus staan vast voor de eerste paint, zodat niets verspringt. -->
   <script>
@@ -48,9 +51,12 @@
   <a class="skip" href="#projecten" data-en="Skip to the projects">Naar de projecten</a>
 
   <header class="balk">
-    <a class="merk" href="https://victorvansande.be" aria-label="Victor Van Sande, naar het cv" data-en-aria="Victor Van Sande, go to the CV">
+    <!-- Geen aria-label: de naam van de link is de zichtbare naam plus een verborgen
+         ", naar het cv" (een label dat de zichtbare tekst niet letterlijk bevat, botst
+         met spraakbesturing). Op gsm staat de naam enkel voor schermlezers. -->
+    <a class="merk" href="https://victorvansande.be">
       <span class="merk-v" aria-hidden="true">V</span><span class="merk-pil" aria-hidden="true"></span>
-      <span class="merk-naam">Victor Van Sande</span>
+      <span class="merk-naam">Victor Van Sande</span><span class="sr-only" data-en=", go to the CV">, naar het cv</span>
     </a>
     <div class="balk-rechts">
       <div class="taal" role="group" aria-label="Taal" data-en-aria="Language">
@@ -64,7 +70,7 @@
   </header>
 
   <main id="inhoud">
-    <section class="intro" aria-labelledby="titel">
+    <section class="intro">
       <p class="boventitel">Victor Van Sande</p>
       <h1 id="titel" class="titel">
         <span data-en="Projects">Projecten</span><sup class="titel-aantal" aria-hidden="true">12</sup>
@@ -307,6 +313,6 @@
     <p class="voet-klein" data-en="Built by hand, without a framework. Last updated Dec 2026.">Met de hand gebouwd, zonder framework. Laatst bijgewerkt dec 2026.</p>
   </footer>
 
-  <script src="main.js?v=6" defer></script>
+  <script src="main.js?v=7" defer></script>
 </body>
 </html>

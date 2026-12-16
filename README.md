@@ -84,6 +84,10 @@ projecten, het nummer in het accent van het project (Victors vraag om meer
 overzicht, dec 2026). Elke kaart heeft een id (`p-<naam>`) waar die links naar
 springen. Valt een project buiten de gekozen filter, dan staat het gedempt
 (`.uit`); een klik erop zet de filter eerst terug op Alles.
+Lange namen breken af op een nieuwe regel, nooit met puntjes. Tussen 1101 en
+1360 px krijgt de inleiding 6 kolommen en de tafel de rest, anders werden de
+namen afgekapt. Zonder script zijn de filters en de knoppen rechts in de balk
+verborgen (`:root:not(.js)`): ze doen dan niets, en alle kaarten staan er.
 
 ## Een project toevoegen
 
